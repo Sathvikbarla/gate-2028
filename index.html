@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GATE 2028 | Sathvik Barla — Target AIR 1 • IIT Bombay</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#09090b',
+            surface: '#111115',
+            card: '#16161c',
+            borderSubtle: '#262630',
+            accent: '#6366f1',
+            accentGlow: '#818cf8',
+            gold: '#f59e0b',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base dark styling & custom subtle grid background */
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .bg-grid-pattern {
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    .ambient-glow {
+      background: radial-gradient(circle at 50% 25%, rgba(99, 102, 241, 0.16), rgba(245, 158, 11, 0.05) 45%, transparent 70%);
+    }
+
+    /* Smooth page view transitions */
+    .view-section {
+      animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-obsidian bg-grid-pattern text-zinc-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Toast Notification Container (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Bar (Visible on Page 2 & Page 3) -->
+  <header id="top-navbar" class="hidden sticky top-0 z-40 border-b border-zinc-800/80 bg-obsidian/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand / Identity -->
+      <div class="flex items-center gap-3">
+        <button onclick="navigateTo('page1')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-amber-500 p-[1px]">
+            <div class="w-full h-full rounded-[11px] bg-zinc-950 flex items-center justify-center font-mono font-bold text-xs text-indigo-400 group-hover:text-white transition">
+              SB
+            </div>
+          </div>
+          <div class="hidden sm:block">
+            <p class="text-xs font-mono tracking-wider text-zinc-400 uppercase">Sathvik Barla</p>
+            <p class="text-sm font-bold tracking-tight text-white flex items-center gap-1.5">
+              GATE 2028
+              <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30">AIR 1</span>
+            </p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Center Page Switcher -->
+      <nav class="flex items-center bg-zinc-900/90 border border-zinc-800 rounded-xl p-1">
+        <button onclick="navigateTo('page1')" data-nav="page1" class="nav-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
+          01. Mission
+        </button>
+        <button onclick="navigateTo('page2')" data-nav="page2" class="nav-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
+          02. Study Hub
+        </button>
+        <button onclick="navigateTo('page3')" data-nav="page3" class="nav-pill px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition">
+          03. Command Center
+        </button>
+      </nav>
+
+      <!-- Mini Live Countdown -->
+      <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900/80 border border-zinc-800 font-mono text-xs">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="text-zinc-400">T-Minus:</span>
+        <span id="nav-countdown" class="text-zinc-100 font-semibold">--d --h</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 1: MISSION / WELCOME HERO SCREEN                                 -->
+  <!-- ===================================================================== -->
+  <main id="page1" class="view-section min-h-screen flex flex-col justify-between relative overflow-hidden px-4 sm:px-6">
+    <!-- Ambient Background Glow -->
+    <div class="ambient-glow absolute inset-0 pointer-events-none"></div>
+
+    <!-- Top Status Strip -->
+    <div class="max-w-6xl w-full mx-auto pt-6 sm:pt-8 flex flex-wrap items-center justify-between gap-3 relative z-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800 text-xs font-mono text-zinc-400">
+        <span class="w-2 h-2 rounded-full bg-indigo-500 animate-ping"></span>
+        <span>PERSONAL PREP OS • v2.8</span>
+      </div>
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800 text-xs font-mono text-zinc-300">
+        <span class="text-zinc-500">EXAM TARGET:</span>
+        <span class="text-indigo-400 font-semibold">FEB 2028</span>
+      </div>
+    </div>
+
+    <!-- Center Hero Content -->
+    <div class="max-w-4xl w-full mx-auto my-auto py-12 text-center relative z-10">
+      <!-- Welcome Eyebrow -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 font-mono text-xs sm:text-sm tracking-[0.25em] uppercase mb-5">
+        WELCOME
+      </div>
+
+      <!-- Candidate Name -->
+      <h1 class="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-white mb-4">
+        SATHVIK <span class="bg-gradient-to-r from-indigo-400 via-sky-300 to-amber-300 bg-clip-text text-transparent">BARLA</span>
+      </h1>
+
+      <!-- Exam Headline -->
+      <p class="text-lg sm:text-2xl md:text-3xl font-mono font-semibold tracking-wider text-zinc-300 mb-8">
+        GATE - 2028 PREPARATION
+      </p>
+
+      <!-- Target AIR 1 & IIT Bombay Badges -->
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-10">
+        <!-- Target AIR 1 -->
+        <div class="flex items-center gap-3 px-5 py-3 rounded-2xl bg-gradient-to-b from-amber-500/15 to-amber-500/5 border border-amber-500/35 shadow-lg shadow-amber-500/5">
+          <svg class="w-5 h-5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0" />
+          </svg>
+          <div class="text-left">
+            <span class="block text-[10px] font-mono uppercase tracking-widest text-amber-300/80">MISSION GOAL</span>
+            <span class="text-sm sm:text-base font-extrabold tracking-wide text-amber-300">TARGET AIR 1</span>
+          </div>
+        </div>
+
+        <!-- IIT Bombay -->
+        <div class="flex items-center gap-3 px-5 py-3 rounded-2xl bg-gradient-to-b from-indigo-500/15 to-indigo-500/5 border border-indigo-500/35 shadow-lg shadow-indigo-500/5">
+          <svg class="w-5 h-5 text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z" />
+          </svg>
+          <div class="text-left">
+            <span class="block text-[10px] font-mono uppercase tracking-widest text-indigo-300/80">DESTINATION</span>
+            <span class="text-sm sm:text-base font-extrabold tracking-wide text-indigo-200">IIT BOMBAY</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Countdown Grid -->
+      <div class="max-w-xl mx-auto mb-10">
+        <div class="grid grid-cols-4 gap-2.5 sm:gap-4">
+          <div class="p-3 sm:p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800/90 backdrop-blur">
+            <div id="cd-days" class="text-2xl sm:text-4xl font-mono font-bold text-white">421</div>
+            <div class="text-[10px] sm:text-xs font-mono uppercase tracking-wider text-zinc-500 mt-1">Days</div>
+          </div>
+          <div class="p-3 sm:p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800/90 backdrop-blur">
+            <div id="cd-hours" class="text-2xl sm:text-4xl font-mono font-bold text-white">00</div>
+            <div class="text-[10px] sm:text-xs font-mono uppercase tracking-wider text-zinc-500 mt-1">Hours</div>
+          </div>
+          <div class="p-3 sm:p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800/90 backdrop-blur">
+            <div id="cd-mins" class="text-2xl sm:text-4xl font-mono font-bold text-white">00</div>
+            <div class="text-[10px] sm:text-xs font-mono uppercase tracking-wider text-zinc-500 mt-1">Mins</div>
+          </div>
+          <div class="p-3 sm:p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800/90 backdrop-blur">
+            <div id="cd-secs" class="text-2xl sm:text-4xl font-mono font-bold text-indigo-400">00</div>
+            <div class="text-[10px] sm:text-xs font-mono uppercase tracking-wider text-zinc-500 mt-1">Secs</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary PROCEED CTA Button -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button onclick="navigateTo('page2')" class="group relative inline-flex items-center justify-center gap-3 px-9 py-4 rounded-2xl bg-white text-zinc-950 font-extrabold text-base sm:text-lg tracking-wide shadow-xl shadow-indigo-500/15 hover:bg-indigo-50 active:scale-[0.98] transition-all cursor-pointer">
+          <span>PROCEED</span>
+          <svg class="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Motivational Quote Strip -->
+    <div class="max-w-4xl w-full mx-auto pb-6 text-center relative z-10">
+      <p class="text-xs font-mono text-zinc-500">
+        "Discipline is choosing between what you want now and what you want most." — Powai Awaits.
+      </p>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 2: STUDY HUB (SYLLABUS PDF, SUBJECT CLASSES, PYQS, MOCK TESTS)   -->
+  <!-- ===================================================================== -->
+  <section id="page2" class="hidden view-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-20">
+    <!-- Top Banner & Syllabus PDF Action Card -->
+    <div class="rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-indigo-950/40 border border-zinc-800 p-6 sm:p-8 mb-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 font-mono text-xs mb-3">
+          <span>MODULE 02</span>
+          <span>•</span>
+          <span>CURATED STUDY VAULT</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          GATE 2028 Resource & Study Hub
+        </h2>
+        <p class="text-sm sm:text-base text-zinc-400 mt-1.5 max-w-2xl">
+          Centralized hub for official syllabus PDFs, subject-wise lecture playlists, previous year question banks, and mock test portals. Click <span class="text-zinc-200 font-medium">+ Add Resource</span> anywhere to attach your personal Drive links.
+        </p>
+      </div>
+
+      <!-- Syllabus PDF Primary Action Buttons -->
+      <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto shrink-0">
+        <button onclick="openSyllabusModal()" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/25 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+          </svg>
+          <span>Syllabus PDF</span>
+        </button>
+
+        <button onclick="navigateTo('page3')" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-zinc-800/90 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold text-sm transition cursor-pointer">
+          <span>Command Center</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- SECTION 1: SUBJECT-WISE CLASSES & LECTURE LINKS -->
+    <div class="mb-10">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+          <h3 class="text-lg sm:text-xl font-bold text-white">Subject-Wise Classes & Lecture Links</h3>
+          <span id="classes-count" class="text-xs font-mono px-2 py-0.5 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-400">8 Subjects</span>
+        </div>
+        <button onclick="openAddResourceModal('classes')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-indigo-400 transition cursor-pointer">
+          <span>+ Add Class Link</span>
+        </button>
+      </div>
+
+      <div id="classes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+
+    <!-- SECTION 2 & 3: PYQS PDFS & MOCK TEST WEBSITES (2-Column Split on Desktop) -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- PYQs PDFs & Links -->
+      <div>
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <h3 class="text-lg sm:text-xl font-bold text-white">PYQs PDFs & Archive Links</h3>
+          </div>
+          <button onclick="openAddResourceModal('pyqs')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-amber-400 transition cursor-pointer">
+            <span>+ Add PYQ PDF</span>
+          </button>
+        </div>
+        <div id="pyqs-list" class="space-y-3">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Mock Test Websites & Portals -->
+      <div>
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <h3 class="text-lg sm:text-xl font-bold text-white">Mock Test Websites & Tools</h3>
+          </div>
+          <button onclick="openAddResourceModal('mocks')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-emerald-400 transition cursor-pointer">
+            <span>+ Add Test Portal</span>
+          </button>
+        </div>
+        <div id="mocks-list" class="space-y-3">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 3: GATE 2028 COMMAND CENTER (ANALYTICS, TRACKER & FOCUS ENGINE)  -->
+  <!-- ===================================================================== -->
+  <section id="page3" class="hidden view-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-20">
+    <!-- Top Header & Data Controls -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 font-mono text-xs mb-2">
+          <span>MODULE 03</span>
+          <span>•</span>
+          <span>AIR 1 ANALYTICS & EXECUTION</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          Preparation Command Center
+        </h2>
+        <p class="text-sm text-zinc-400 mt-1">
+          Multi-stage syllabus mastery tracker, mock score analytics, and deep-work Pomodoro timer.
+        </p>
+      </div>
+
+      <!-- Export / Reset JSON for GitHub / Local Backup -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button onclick="exportDataJSON()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-mono text-zinc-200 transition cursor-pointer">
+          <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+          <span>Export Progress JSON</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Top 4 KPI Summary Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div class="p-5 rounded-2xl bg-card border border-zinc-800/90">
+        <span class="text-xs font-mono uppercase text-zinc-500">Overall Syllabus Readiness</span>
+        <div class="flex items-end justify-between mt-2">
+          <span id="kpi-readiness" class="text-2xl sm:text-3xl font-extrabold text-white">0%</span>
+          <span class="text-xs font-mono text-indigo-400">4-Stage Matrix</span>
+        </div>
+        <div class="w-full h-1.5 bg-zinc-800 rounded-full mt-3 overflow-hidden">
+          <div id="kpi-readiness-bar" class="h-full bg-indigo-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-card border border-zinc-800/90">
+        <span class="text-xs font-mono uppercase text-zinc-500">Latest Mock Score</span>
+        <div class="flex items-end justify-between mt-2">
+          <span id="kpi-latest-score" class="text-2xl sm:text-3xl font-extrabold text-amber-400">--</span>
+          <span class="text-xs font-mono text-zinc-400">/ 100 Marks</span>
+        </div>
+        <p id="kpi-avg-score" class="text-xs text-zinc-500 mt-3 font-mono">Avg: -- marks</p>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-card border border-zinc-800/90">
+        <span class="text-xs font-mono uppercase text-zinc-500">Deep Focus Logged</span>
+        <div class="flex items-end justify-between mt-2">
+          <span id="kpi-focus-mins" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">0m</span>
+          <span id="kpi-sessions" class="text-xs font-mono text-zinc-400">0 Sessions</span>
+        </div>
+        <p class="text-xs text-zinc-500 mt-3 font-mono">Pomodoro Engine</p>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-card border border-zinc-800/90">
+        <span class="text-xs font-mono uppercase text-zinc-500">Target Benchmark</span>
+        <div class="flex items-end justify-between mt-2">
+          <span class="text-2xl sm:text-3xl font-extrabold text-white">88+</span>
+          <span class="text-xs font-mono text-amber-400">AIR 1 Zone</span>
+        </div>
+        <p class="text-xs text-zinc-500 mt-3 font-mono">IIT Bombay M.Tech</p>
+      </div>
+    </div>
+
+    <!-- Main 12-Column Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- LEFT 7 COLS: 4-Stage Syllabus Mastery Matrix -->
+      <div class="lg:col-span-7 rounded-3xl bg-card border border-zinc-800/90 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <div>
+            <h3 class="text-lg font-bold text-white">4-Stage Syllabus Mastery Matrix</h3>
+            <p class="text-xs text-zinc-400">Click stages to toggle completion across Lectures, PYQs, and 2 Revisions.</p>
+          </div>
+          <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400">
+            Weightage: 100M
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-zinc-800 text-[11px] font-mono uppercase text-zinc-500">
+                <th class="py-2.5 pr-3">Subject</th>
+                <th class="py-2.5 px-2 text-center">Wt.</th>
+                <th class="py-2.5 px-2 text-center">Lectures</th>
+                <th class="py-2.5 px-2 text-center">PYQs</th>
+                <th class="py-2.5 px-2 text-center">Rev 1</th>
+                <th class="py-2.5 px-2 text-center">Rev 2</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-tbody" class="divide-y divide-zinc-800/60 text-sm">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RIGHT 5 COLS: Deep-Work Pomodoro Timer + Mistake Vault -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+        <!-- Deep Work Focus Timer -->
+        <div class="rounded-3xl bg-gradient-to-b from-zinc-900 to-card border border-zinc-800/90 p-6">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-mono uppercase tracking-wider text-indigo-400 font-semibold">Deep Work Timer</span>
+            <div class="flex items-center gap-1.5">
+              <button onclick="setTimerDuration(25)" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-mono text-zinc-300 cursor-pointer">25m</button>
+              <button onclick="setTimerDuration(50)" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-mono text-zinc-300 cursor-pointer">50m</button>
+            </div>
+          </div>
+
+          <div class="text-center my-4">
+            <div id="timer-display" class="text-5xl sm:text-6xl font-mono font-bold tracking-tight text-white">25:00</div>
+            <p id="timer-status" class="text-xs font-mono text-zinc-400 mt-2">Ready for focused GATE problem solving</p>
+          </div>
+
+          <div class="flex items-center justify-center gap-3 mt-5">
+            <button id="timer-toggle-btn" onclick="toggleTimer()" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition cursor-pointer">
+              Start Session
+            </button>
+            <button onclick="resetTimer()" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium text-sm transition cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Mistake & Formula Quick Vault -->
+        <div class="rounded-3xl bg-card border border-zinc-800/90 p-6 flex-1 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-bold text-white">Mistake & Formula Vault</h3>
+            <span class="text-[11px] font-mono text-zinc-500">Auto-saved</span>
+          </div>
+          <div class="flex gap-2 mb-3">
+            <input id="mistake-input" type="text" placeholder="Log a tricky concept, formula, or silly mock error..." class="flex-1 px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs sm:text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-indigo-500" />
+            <button onclick="addMistakeNote()" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-white transition cursor-pointer">
+              Add
+            </button>
+          </div>
+          <ul id="mistake-list" class="space-y-2 max-h-48 overflow-y-auto pr-1 text-xs sm:text-sm">
+            <!-- Populated dynamically -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- FULL WIDTH BOTTOM: Mock Test Score & Negative-Mark Analyzer -->
+      <div class="lg:col-span-12 rounded-3xl bg-card border border-zinc-800/90 p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="text-lg font-bold text-white">Mock Test Score & Accuracy Tracker</h3>
+            <p class="text-xs text-zinc-400">Log full-length or subject mocks to visualize your trajectory toward 88+ marks.</p>
+          </div>
+
+          <!-- Inline Add Mock Score Form -->
+          <form onsubmit="handleAddMockScore(event)" class="flex flex-wrap items-center gap-2">
+            <input id="mock-name-input" type="text" required placeholder="Test Name (e.g., GO Mock #4)" class="px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500" />
+            <input id="mock-score-input" type="number" step="0.01" min="-33" max="100" required placeholder="Score / 100" class="w-28 px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500" />
+            <input id="mock-neg-input" type="number" step="0.01" min="0" max="50" required placeholder="Neg. Marks" class="w-28 px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition cursor-pointer">
+              + Log Score
+            </button>
+          </form>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Responsive SVG Performance Trend Chart -->
+          <div class="lg:col-span-7 bg-zinc-950/70 border border-zinc-800/80 rounded-2xl p-4">
+            <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-2">
+              <span>SCORE PROGRESSION (OUT OF 100)</span>
+              <span class="text-amber-400">TARGET LINE: 88</span>
+            </div>
+            <div id="mock-chart-container" class="w-full h-48">
+              <!-- SVG Chart rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Recent Mock Attempts Table -->
+          <div class="lg:col-span-5 max-h-56 overflow-y-auto border border-zinc-800/80 rounded-2xl">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-zinc-900/90 text-zinc-400 font-mono uppercase sticky top-0">
+                <tr>
+                  <th class="py-2.5 px-3">Mock Test</th>
+                  <th class="py-2.5 px-3 text-right">Score</th>
+                  <th class="py-2.5 px-3 text-right">Neg.</th>
+                  <th class="py-2.5 px-2"></th>
+                </tr>
+              </thead>
+              <tbody id="mock-history-tbody" class="divide-y divide-zinc-800/60">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: OFFICIAL SYLLABUS PDF VIEWER & CUSTOM LINK EDITOR            -->
+  <!-- ===================================================================== -->
+  <div id="syllabus-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-950 border border-zinc-800 rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-4 mb-5">
+        <div>
+          <span class="text-xs font-mono text-indigo-400 uppercase">GATE 2028 Official Curriculum</span>
+          <h3 class="text-xl font-bold text-white mt-0.5">Syllabus PDF & Weightage Blueprint</h3>
+        </div>
+        <button onclick="closeSyllabusModal()" class="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Custom Google Drive / Official PDF URL Input -->
+      <div class="mb-5 p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800">
+        <label class="block text-xs font-mono text-zinc-400 mb-2">YOUR SAVED SYLLABUS PDF LINK (GOOGLE DRIVE / OFFICIAL)</label>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="syllabus-url-input" type="url" placeholder="https://gate2028.iitb.ac.in/syllabus.pdf" class="flex-1 px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs sm:text-sm text-white focus:outline-none focus:border-indigo-500" />
+          <button onclick="saveAndOpenSyllabusPDF()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs sm:text-sm whitespace-nowrap cursor-pointer">
+            Save & Open PDF ↗
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Syllabus Snapshot -->
+      <div class="space-y-2.5 max-h-60 overflow-y-auto pr-1 text-xs sm:text-sm">
+        <div class="p-3 rounded-xl bg-zinc-900/50 border border-zinc-800/80 flex justify-between">
+          <span class="font-semibold text-zinc-200">Section 1: General Aptitude (GA)</span>
+          <span class="font-mono text-amber-400">15 Marks</span>
+        </div>
+        <div class="p-3 rounded-xl bg-zinc-900/50 border border-zinc-800/80 flex justify-between">
+          <span class="font-semibold text-zinc-200">Section 2: Engineering Mathematics & Discrete Math</span>
+          <span class="font-mono text-indigo-400">13–15 Marks</span>
+        </div>
+        <div class="p-3 rounded-xl bg-zinc-900/50 border border-zinc-800/80 flex justify-between">
+          <span class="font-semibold text-zinc-200">Section 3: Algorithms & Data Structures</span>
+          <span class="font-mono text-emerald-400">10–12 Marks</span>
+        </div>
+        <div class="p-3 rounded-xl bg-zinc-900/50 border border-zinc-800/80 flex justify-between">
+          <span class="font-semibold text-zinc-200">Section 4: Operating Systems, DBMS & Computer Networks</span>
+          <span class="font-mono text-emerald-400">24–27 Marks</span>
+        </div>
+        <div class="p-3 rounded-xl bg-zinc-900/50 border border-zinc-800/80 flex justify-between">
+          <span class="font-semibold text-zinc-200">Section 5: TOC, Compiler Design, Digital Logic & COA</span>
+          <span class="font-mono text-emerald-400">20–24 Marks</span>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-between items-center pt-4 border-t border-zinc-800">
+        <button onclick="downloadSyllabusSummaryTxt()" class="text-xs font-mono text-zinc-400 hover:text-white underline cursor-pointer">
+          Download Offline Syllabus Blueprint (.txt)
+        </button>
+        <button onclick="closeSyllabusModal()" class="px-5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-white cursor-pointer">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: ADD CUSTOM LINK (CLASSES / PYQS / MOCK TESTS)                -->
+  <!-- ===================================================================== -->
+  <div id="add-resource-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-950 border border-zinc-800 rounded-3xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="add-modal-title" class="text-lg font-bold text-white">Add Study Link</h3>
+        <button onclick="closeAddResourceModal()" class="p-1.5 rounded-lg bg-zinc-900 text-zinc-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="handleSaveNewResource(event)" class="space-y-4">
+        <input type="hidden" id="resource-category-input" />
+        <div>
+          <label class="block text-xs font-mono text-zinc-400 mb-1">TITLE / SUBJECT NAME</label>
+          <input id="resource-title-input" type="text" required placeholder="e.g., Operating Systems Full Playlist" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-mono text-zinc-400 mb-1">SUBTITLE / TAG</label>
+          <input id="resource-tag-input" type="text" required placeholder="e.g., RBR / NPTEL / Drive Folder" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-mono text-zinc-400 mb-1">URL (YOUTUBE / DRIVE / TEST PORTAL)</label>
+          <input id="resource-url-input" type="url" required placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAddResourceModal()" class="px-4 py-2 rounded-xl bg-zinc-900 text-xs font-medium text-zinc-400 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white cursor-pointer">Save Link</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC & LOCALSTORAGE PERSISTENCE               -->
+  <!-- ===================================================================== -->
+  <script>
+    // Target Exam Date: First Saturday of February 2028 (Feb 5, 2028, 09:30 AM IST)
+    const EXAM_DATE = new Date('2028-02-05T09:30:00+05:30').getTime();
+    const STORAGE_KEY = 'sathvik_gate_2028_portal_v1';
+
+    // Default Initial State (Pre-populated so GitHub showcase looks rich immediately)
+    const defaultState = {
+      syllabusUrl: 'https://gate2026.iitg.ac.in/',
+      classes: [
+        { id: 'c1', title: 'General Aptitude', tag: '15 Marks • Quant & Verbal', url: 'https://www.youtube.com/results?search_query=GATE+General+Aptitude+Complete+Playlist', done: false },
+        { id: 'c2', title: 'Engineering Mathematics', tag: '13 Marks • Linear Alg, Calc, Prob', url: 'https://www.youtube.com/results?search_query=GATE+Engineering+Mathematics+Playlist', done: false },
+        { id: 'c3', title: 'Data Structures & Algorithms', tag: '11 Marks • Trees, Graphs, DP', url: 'https://www.youtube.com/results?search_query=GATE+DSA+Complete+Course', done: false },
+        { id: 'c4', title: 'Operating Systems', tag: '9 Marks • Processes, Memory, Sync', url: 'https://www.youtube.com/results?search_query=GATE+Operating+Systems+Playlist', done: false },
+        { id: 'c5', title: 'Database Management (DBMS)', tag: '8 Marks • SQL, Normalization, Txn', url: 'https://www.youtube.com/results?search_query=GATE+DBMS+Complete+Playlist', done: false },
+        { id: 'c6', title: 'Computer Networks', tag: '9 Marks • TCP/IP, Routing, Subnetting', url: 'https://www.youtube.com/results?search_query=GATE+Computer+Networks+Playlist', done: false },
+        { id: 'c7', title: 'TOC & Compiler Design', tag: '12 Marks • Automata, Parsers', url: 'https://www.youtube.com/results?search_query=GATE+TOC+Compiler+Design+Playlist', done: false },
+        { id: 'c8', title: 'Digital Logic & COA', tag: '12 Marks • Pipelining, Cache, Boolean', url: 'https://www.youtube.com/results?search_query=GATE+COA+Digital+Logic+Playlist', done: false }
+      ],
+      pyqs: [
+        { id: 'p1', title: 'GATE Overflow Topic-Wise PYQ Book (Vol 1 & 2)', tag: 'PDF Archive • 1990–2026', url: 'https://gateoverflow.in/blog/14702/gate-overflow-books' },
+        { id: 'p2', title: 'Official GATE Question Papers & Answer Keys', tag: 'Official Archive • All Sets', url: 'https://gate2026.iitg.ac.in/' },
+        { id: 'p3', title: 'Last 15 Years Subject-Wise PYQ Practice', tag: 'Interactive Practice • Explanations', url: 'https://practice.geeksforgeeks.org/explore?page=1&category=GATE' }
+      ],
+      mocks: [
+        { id: 'm1', title: 'GATE Overflow Test Series (GO Classes)', tag: 'Standard GATE Level • Detailed Analytics', url: 'https://gateoverflow.in/' },
+        { id: 'm2', title: 'Official TCS iON Virtual Scientific Calculator', tag: 'Must Practice Speed & Brackets', url: 'https://www.tcsion.com/OnlineAssessment/ScientificCalculator/Calculator.html' },
+        { id: 'm3', title: 'Made Easy / ACE Online Test Portal', tag: 'All-India Rank Benchmarking', url: 'https://onlinetestseriesmadeeasy.in/' }
+      ],
+      matrix: [
+        { subject: 'General Aptitude', weight: '15M', lectures: true, pyqs: false, rev1: false, rev2: false },
+        { subject: 'Engg. & Discrete Math', weight: '15M', lectures: true, pyqs: true, rev1: false, rev2: false },
+        { subject: 'Algorithms & DS', weight: '11M', lectures: true, pyqs: false, rev1: false, rev2: false },
+        { subject: 'Operating Systems', weight: '09M', lectures: false, pyqs: false, rev1: false, rev2: false },
+        { subject: 'DBMS', weight: '08M', lectures: false, pyqs: false, rev1: false, rev2: false },
+        { subject: 'Computer Networks', weight: '09M', lectures: false, pyqs: false, rev1: false, rev2: false },
+        { subject: 'TOC & Compiler Design', weight: '12M', lectures: false, pyqs: false, rev1: false, rev2: false },
+        { subject: 'Digital Logic & COA', weight: '12M', lectures: false, pyqs: false, rev1: false, rev2: false }
+      ],
+      mockScores: [
+        { id: 'ms1', name: 'Baseline Diagnostic #1', score: 44.5, neg: 6.33 },
+        { id: 'ms2', name: 'Subject Mock: Math + Algo', score: 58.0, neg: 4.00 },
+        { id: 'ms3', name: 'Full Syllabus Mock #1', score: 66.33, neg: 3.67 }
+      ],
+      mistakes: [
+        'Always verify whether question is MSQ (no negative marking) or MCQ before locking option.',
+        'Virtual Calculator: Use parentheses explicitly for negative exponents & log base conversions.',
+        'Check 0-based vs 1-based indexing in Array / Heap / Tree height questions.'
+      ],
+      focusMinutes: 150,
+      focusSessions: 3
+    };
+
+    // Load or Initialize State
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return { ...defaultState, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        console.error('Failed to read localStorage:', e);
+      }
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('Failed to save localStorage:', e);
+      }
+    }
+
+    // Toast Feedback Helper
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'px-4 py-2.5 rounded-xl bg-zinc-900 border border-indigo-500/40 text-xs font-mono text-zinc-100 shadow-xl transition-all duration-300';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    // Navigation Controller (Page 1 -> Page 2 -> Page 3)
+    function navigateTo(pageId) {
+      const pages = ['page1', 'page2', 'page3'];
+      pages.forEach(id => {
+        const el = document.getElementById(id);
+        if (id === pageId) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      const navbar = document.getElementById('top-navbar');
+      if (pageId === 'page1') {
+        navbar.classList.add('hidden');
+      } else {
+        navbar.classList.remove('hidden');
+      }
+
+      // Highlight active nav tab
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        if (btn.dataset.nav === pageId) {
+          btn.classList.add('bg-zinc-800', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-zinc-400');
+        } else {
+          btn.classList.remove('bg-zinc-800', 'text-white', 'shadow-sm');
+          btn.classList.add('text-zinc-400');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (pageId === 'page3') {
+        renderCommandCenter();
+      }
+    }
+
+    // Live Countdown Engine
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, EXAM_DATE - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / 1000 / 60) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(3, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+
+      const navCd = document.getElementById('nav-countdown');
+      if (navCd) {
+        navCd.textContent = `${days}d ${hours}h ${mins}m`;
+      }
+    }
+
+    // =========================================================================
+    // PAGE 2 RENDERING & INTERACTIONS
+    // =========================================================================
+    function renderStudyHub() {
+      // 1. Render Subject-Wise Classes
+      const classesGrid = document.getElementById('classes-grid');
+      document.getElementById('classes-count').textContent = `${appState.classes.length} Subjects`;
+
+      classesGrid.innerHTML = appState.classes.map(item => `
+        <div class="group rounded-2xl bg-card border ${item.done ? 'border-emerald-500/40' : 'border-zinc-800/90 hover:border-indigo-500/50'} p-4 flex flex-col justify-between transition">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-900 text-zinc-400 border border-zinc-800">${escapeHtml(item.tag)}</span>
+              <button onclick="toggleClassDone('${item.id}')" title="Toggle Playlist Completed" class="w-6 h-6 rounded-lg border ${item.done ? 'bg-emerald-500/20 border-emerald-500 text-emerald-400' : 'border-zinc-700 text-transparent hover:border-zinc-500'} flex items-center justify-center text-xs transition cursor-pointer">
+                ✓
+              </button>
+            </div>
+            <h4 class="font-bold text-white text-sm sm:text-base mt-2 group-hover:text-indigo-300 transition">${escapeHtml(item.title)}</h4>
+          </div>
+          <div class="mt-4 pt-3 border-t border-zinc-800/70 flex items-center justify-between">
+            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-400 hover:text-indigo-300">
+              <span>Watch Classes</span>
+              <span>↗</span>
+            </a>
+            <button onclick="deleteResource('classes', '${item.id}')" class="text-[11px] text-zinc-600 hover:text-rose-400 transition cursor-pointer">Remove</button>
+          </div>
+        </div>
+      `).join('');
+
+      // 2. Render PYQs List
+      const pyqsList = document.getElementById('pyqs-list');
+      pyqsList.innerHTML = appState.pyqs.map(item => `
+        <div class="rounded-2xl bg-card border border-zinc-800/90 hover:border-amber-500/40 p-4 flex items-center justify-between gap-4 transition">
+          <div class="min-w-0">
+            <h4 class="font-semibold text-white text-sm truncate">${escapeHtml(item.title)}</h4>
+            <p class="text-xs font-mono text-zinc-400 mt-0.5">${escapeHtml(item.tag)}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs font-semibold transition">
+              Open PDF ↗
+            </a>
+            <button onclick="deleteResource('pyqs', '${item.id}')" class="p-2 text-zinc-600 hover:text-rose-400 text-xs cursor-pointer" title="Delete">✕</button>
+          </div>
+        </div>
+      `).join('');
+
+      // 3. Render Mock Test Websites List
+      const mocksList = document.getElementById('mocks-list');
+      mocksList.innerHTML = appState.mocks.map(item => `
+        <div class="rounded-2xl bg-card border border-zinc-800/90 hover:border-emerald-500/40 p-4 flex items-center justify-between gap-4 transition">
+          <div class="min-w-0">
+            <h4 class="font-semibold text-white text-sm truncate">${escapeHtml(item.title)}</h4>
+            <p class="text-xs font-mono text-zinc-400 mt-0.5">${escapeHtml(item.tag)}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-semibold transition">
+              Launch ↗
+            </a>
+            <button onclick="deleteResource('mocks', '${item.id}')" class="p-2 text-zinc-600 hover:text-rose-400 text-xs cursor-pointer" title="Delete">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleClassDone(id) {
+      const target = appState.classes.find(c => c.id === id);
+      if (target) {
+        target.done = !target.done;
+        saveState();
+        renderStudyHub();
+      }
+    }
+
+    function deleteResource(category, id) {
+      appState[category] = appState[category].filter(item => item.id !== id);
+      saveState();
+      renderStudyHub();
+      showToast('Resource removed.');
+    }
+
+    // Syllabus Modal Controls
+    function openSyllabusModal() {
+      document.getElementById('syllabus-url-input').value = appState.syllabusUrl || '';
+      document.getElementById('syllabus-modal').classList.remove('hidden');
+    }
+
+    function closeSyllabusModal() {
+      document.getElementById('syllabus-modal').classList.add('hidden');
+    }
+
+    function saveAndOpenSyllabusPDF() {
+      const url = document.getElementById('syllabus-url-input').value.trim();
+      if (url) {
+        appState.syllabusUrl = url;
+        saveState();
+        window.open(url, '_blank', 'noopener,noreferrer');
+        showToast('Syllabus PDF link saved & opened.');
+      }
+    }
+
+    function downloadSyllabusSummaryTxt() {
+      const content = [
+        'GATE 2028 SYLLABUS & WEIGHTAGE BLUEPRINT — SATHVIK BARLA (TARGET AIR 1 | IIT BOMBAY)',
+        '================================================================================',
+        '1. General Aptitude (GA): 15 Marks',
+        '2. Engineering Mathematics & Discrete Mathematics: 13-15 Marks',
+        '3. Algorithms & Data Structures: 10-12 Marks',
+        '4. Operating Systems, DBMS & Computer Networks: 24-27 Marks',
+        '5. Theory of Computation, Compiler Design, Digital Logic & COA: 20-24 Marks',
+        'Total Marks: 100 | Duration: 180 Minutes | Questions: 65 (MCQ, MSQ, NAT)'
+      ].join('\n');
+
+      const blob = new Blob([content], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'GATE-2028-Syllabus-Blueprint-SathvikBarla.txt';
+      a.click();
+      showToast('Downloaded offline syllabus blueprint.');
+    }
+
+    // Add Resource Modal Controls
+    function openAddResourceModal(category) {
+      const labels = {
+        classes: 'Add Subject Class / Playlist Link',
+        pyqs: 'Add PYQ PDF / Drive Link',
+        mocks: 'Add Mock Test Website Link'
+      };
+      document.getElementById('resource-category-input').value = category;
+      document.getElementById('add-modal-title').textContent = labels[category] || 'Add Resource';
+      document.getElementById('resource-title-input').value = '';
+      document.getElementById('resource-tag-input').value = '';
+      document.getElementById('resource-url-input').value = '';
+      document.getElementById('add-resource-modal').classList.remove('hidden');
+    }
+
+    function closeAddResourceModal() {
+      document.getElementById('add-resource-modal').classList.add('hidden');
+    }
+
+    function handleSaveNewResource(event) {
+      event.preventDefault();
+      const category = document.getElementById('resource-category-input').value;
+      const title = document.getElementById('resource-title-input').value.trim();
+      const tag = document.getElementById('resource-tag-input').value.trim();
+      const url = document.getElementById('resource-url-input').value.trim();
+
+      if (!title || !url) return;
+
+      const newEntry = {
+        id: 'res_' + Date.now(),
+        title,
+        tag: tag || 'Custom Resource',
+        url,
+        done: false
+      };
+
+      appState[category].push(newEntry);
+      saveState();
+      renderStudyHub();
+      closeAddResourceModal();
+      showToast('New link added to your Study Hub!');
+    }
+
+    // =========================================================================
+    // PAGE 3: COMMAND CENTER LOGIC (MATRIX, MOCK CHART, POMODORO, MISTAKES)
+    // =========================================================================
+    function renderCommandCenter() {
+      // 1. Render 4-Stage Syllabus Mastery Matrix
+      const tbody = document.getElementById('matrix-tbody');
+      let totalChecks = 0;
+      const maxChecks = appState.matrix.length * 4;
+
+      tbody.innerHTML = appState.matrix.map((row, idx) => {
+        const stages = ['lectures', 'pyqs', 'rev1', 'rev2'];
+        stages.forEach(s => { if (row[s]) totalChecks++; });
+
+        return `
+          <tr class="hover:bg-zinc-900/40 transition">
+            <td class="py-3 pr-3 font-medium text-zinc-200">${escapeHtml(row.subject)}</td>
+            <td class="py-3 px-2 text-center font-mono text-xs text-zinc-400">${escapeHtml(row.weight)}</td>
+            ${stages.map(stage => `
+              <td class="py-3 px-2 text-center">
+                <button onclick="toggleMatrixStage(${idx}, '${stage}')" class="w-7 h-7 rounded-lg border ${row[stage] ? 'bg-indigo-500/20 border-indigo-500 text-indigo-300' : 'bg-zinc-900 border-zinc-800 text-zinc-600 hover:border-zinc-600'} inline-flex items-center justify-center text-xs font-bold transition cursor-pointer">
+                  ${row[stage] ? '✓' : '·'}
+                </button>
+              </td>
+            `).join('')}
+          </tr>
+        `;
+      }).join('');
+
+      const readinessPct = Math.round((totalChecks / maxChecks) * 100);
+      document.getElementById('kpi-readiness').textContent = `${readinessPct}%`;
+      document.getElementById('kpi-readiness-bar').style.width = `${readinessPct}%`;
+
+      // 2. Update Focus KPIs
+      document.getElementById('kpi-focus-mins').textContent = `${appState.focusMinutes}m`;
+      document.getElementById('kpi-sessions').textContent = `${appState.focusSessions} Sessions`;
+
+      // 3. Render Mistake Vault
+      const mistakeList = document.getElementById('mistake-list');
+      mistakeList.innerHTML = appState.mistakes.map((note, idx) => `
+        <li class="p-2.5 rounded-xl bg-zinc-900/80 border border-zinc-800/80 text-zinc-300 flex items-start justify-between gap-2">
+          <span>• ${escapeHtml(note)}</span>
+          <button onclick="deleteMistakeNote(${idx})" class="text-zinc-600 hover:text-rose-400 text-xs shrink-0 cursor-pointer">✕</button>
+        </li>
+      `).join('');
+
+      // 4. Render Mock Scores & Chart
+      renderMockScores();
+    }
+
+    function toggleMatrixStage(rowIdx, stage) {
+      appState.matrix[rowIdx][stage] = !appState.matrix[rowIdx][stage];
+      saveState();
+      renderCommandCenter();
+    }
+
+    function addMistakeNote() {
+      const input = document.getElementById('mistake-input');
+      const text = input.value.trim();
+      if (!text) return;
+      appState.mistakes.unshift(text);
+      input.value = '';
+      saveState();
+      renderCommandCenter();
+      showToast('Added to Mistake Vault.');
+    }
+
+    function deleteMistakeNote(idx) {
+      appState.mistakes.splice(idx, 1);
+      saveState();
+      renderCommandCenter();
+    }
+
+    function handleAddMockScore(event) {
+      event.preventDefault();
+      const name = document.getElementById('mock-name-input').value.trim();
+      const score = parseFloat(document.getElementById('mock-score-input').value);
+      const neg = parseFloat(document.getElementById('mock-neg-input').value);
+
+      if (!name || isNaN(score)) return;
+
+      appState.mockScores.push({
+        id: 'ms_' + Date.now(),
+        name,
+        score: Math.min(100, Math.max(-33, score)),
+        neg: Math.max(0, neg || 0)
+      });
+
+      document.getElementById('mock-name-input').value = '';
+      document.getElementById('mock-score-input').value = '';
+      document.getElementById('mock-neg-input').value = '';
+
+      saveState();
+      renderCommandCenter();
+      showToast('Mock score logged!');
+    }
+
+    function deleteMockScore(id) {
+      appState.mockScores = appState.mockScores.filter(m => m.id !== id);
+      saveState();
+      renderCommandCenter();
+    }
+
+    function renderMockScores() {
+      const scores = appState.mockScores;
+      const tbody = document.getElementById('mock-history-tbody');
+
+      if (scores.length === 0) {
+        document.getElementById('kpi-latest-score').textContent = '--';
+        document.getElementById('kpi-avg-score').textContent = 'Avg: -- marks';
+        tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-zinc-500">No mocks logged yet.</td></tr>`;
+        document.getElementById('mock-chart-container').innerHTML = '';
+        return;
+      }
+
+      const latest = scores[scores.length - 1].score;
+      const avg = (scores.reduce((acc, s) => acc + s.score, 0) / scores.length).toFixed(1);
+      document.getElementById('kpi-latest-score').textContent = latest.toFixed(1);
+      document.getElementById('kpi-avg-score').textContent = `Avg: ${avg} marks (${scores.length} tests)`;
+
+      tbody.innerHTML = [...scores].reverse().map(m => `
+        <tr>
+          <td class="py-2.5 px-3 font-medium text-zinc-200">${escapeHtml(m.name)}</td>
+          <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-400">${m.score.toFixed(2)}</td>
+          <td class="py-2.5 px-3 text-right font-mono text-rose-400">-${m.neg.toFixed(2)}</td>
+          <td class="py-2.5 px-2 text-right">
+            <button onclick="deleteMockScore('${m.id}')" class="text-zinc-600 hover:text-rose-400 cursor-pointer">✕</button>
+          </td>
+        </tr>
+      `).join('');
+
+      // Render crisp SVG Trendline Chart
+      const container = document.getElementById('mock-chart-container');
+      const w = 600;
+      const h = 180;
+      const pad = 24;
+
+      const targetY = h - pad - (88 / 100) * (h - pad * 2);
+
+      const points = scores.map((s, i) => {
+        const x = scores.length === 1
+          ? w / 2
+          : pad + (i / (scores.length - 1)) * (w - pad * 2);
+        const clampedScore = Math.max(0, Math.min(100, s.score));
+        const y = h - pad - (clampedScore / 100) * (h - pad * 2);
+        return { x, y, score: s.score, name: s.name };
+      });
+
+      const polylinePts = points.map(p => `${p.x},${p.y}`).join(' ');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-full overflow-visible">
+          <!-- Target AIR 1 Reference Line (88 Marks) -->
+          <line x1="${pad}" y1="${targetY}" x2="${w - pad}" y2="${targetY}" stroke="#f59e0b" stroke-dasharray="4 4" stroke-width="1.2" opacity="0.6" />
+          <!-- Score Trend Polyline -->
+          ${points.length > 1 ? `<polyline fill="none" stroke="#6366f1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${polylinePts}" />` : ''}
+          <!-- Data Nodes -->
+          ${points.map(p => `
+            <circle cx="${p.x}" cy="${p.y}" r="5" fill="#09090b" stroke="#818cf8" stroke-width="2.5" />
+            <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" fill="#e4e4e7" font-size="11" font-family="JetBrains Mono">${p.score}</text>
+          `).join('')}
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // POMODORO STUDY TIMER ENGINE
+    // =========================================================================
+    let timerSeconds = 25 * 60;
+    let selectedDurationMins = 25;
+    let timerInterval = null;
+
+    function updateTimerDisplay() {
+      const m = Math.floor(timerSeconds / 60);
+      const s = timerSeconds % 60;
+      document.getElementById('timer-display').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function setTimerDuration(mins) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      selectedDurationMins = mins;
+      timerSeconds = mins * 60;
+      document.getElementById('timer-toggle-btn').textContent = 'Start Session';
+      document.getElementById('timer-status').textContent = `${mins}-minute deep focus block ready`;
+      updateTimerDisplay();
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-toggle-btn');
+      const status = document.getElementById('timer-status');
+
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Resume';
+        status.textContent = 'Session paused';
+      } else {
+        btn.textContent = 'Pause';
+        status.textContent = 'Deep work in progress — Stay locked in!';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            appState.focusMinutes += selectedDurationMins;
+            appState.focusSessions += 1;
+            saveState();
+            renderCommandCenter();
+            btn.textContent = 'Start Session';
+            status.textContent = 'Session complete! Take a 5-min breather.';
+            showToast(`+${selectedDurationMins} mins logged to your GATE prep!`);
+            timerSeconds = selectedDurationMins * 60;
+            updateTimerDisplay();
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      setTimerDuration(selectedDurationMins);
+    }
+
+    // Export Full JSON Backup (Great for GitHub backup or transferring devices)
+    function exportDataJSON() {
+      const dataStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `gate-2028-sathvik-barla-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      showToast('Exported GATE 2028 progress JSON!');
+    }
+
+    // Basic HTML Sanitizer
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      renderStudyHub();
+      renderCommandCenter();
+    });
+  </script>
+</body>
+</html>
